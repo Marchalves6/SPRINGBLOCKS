@@ -1,15 +1,4 @@
-# Spring Blocks
-
-A block editor for Spring (the iOS 4.1-style Android launcher) that exports `.sapp` apps.
-
-    npm install
-    npm run dev        # open the address Vite prints
-
-* ~290 Spring blocks + the standard Blockly ones (logic, loops, math, text, lists, colour, variables, functions).
-* `Export .sapp` builds the zip in the browser: `app.json`, `main.js`, `icon.png` (114x114), `launch.png` (640x960),
-  your files in `assets/` and `scripts/`, and an optional `gamecenter.json`.
-* The editor works out `minSpring`, permissions and network hosts from your blocks (same rules as `spring_pack.py`).
-* Check an export with the SDK: `python tools/spring_pack.py check MyApp.sapp`.
-
-Source layout: `src/blocks/*.js` hold the blocks (one `blk(...)` call each: layout + generator),
-`src/toolbox.js` the categories, `src/export.js` the packaging, `src/main.js` the editor UI.
+# My CHUD friend's AI Slop.
+He loved Spring Launcher so much he wanted to make apps there, so he... asked Claude and made a scratch copy that makes Spring apps...
+I hate AI but he can't do shit, only reason I published this here is because he's too dumb to make a github account. Let alone USE github.
+Anyways I didn't test it at all, and neither did he knowing him so yeah it might be broken.
