@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Spring Blocks</title>
+</head>
+<body>
+  <header id="bar">
+    <b class="brand">Spring Blocks</b>
+    <button id="newBtn" title="Start a new project">New</button>
+    <button id="openBtn" title="Open a saved project file">Open</button>
+    <button id="saveBtn" title="Download your project as a file">Save</button>
+    <select id="examples" title="Load an example"><option value="">Examples…</option></select>
+    <span class="grow"></span>
+    <input id="search" type="search" placeholder="Search blocks…" autocomplete="off" />
+    <button id="filesBtn" title="Images, sounds and scripts">Files</button>
+    <button id="settingsBtn" title="App id, name, icon, store page">Settings</button>
+    <button id="helpBtn" title="How it works">Help</button>
+    <button id="exportBtn" class="primary" title="Download a .sapp for Spring">Export .sapp</button>
+  </header>
+
+  <main id="app">
+    <div id="blocklyDiv"></div>
+    <aside id="side">
+      <div class="tabs">
+        <button class="tab on" data-tab="code">main.js</button>
+        <button class="tab" data-tab="reqs">Requirements</button>
+        <span class="grow"></span>
+        <button id="copyBtn" class="small">Copy</button>
+      </div>
+      <pre id="code"></pre>
+      <div id="reqs" hidden></div>
+    </aside>
+  </main>
+
+  <div id="toast"></div>
+
+  <dialog id="settingsDlg">
+    <form method="dialog">
+      <h2>App settings</h2>
+      <div id="settingsFields"></div>
+      <h3>Pictures</h3>
+      <p class="row"><button type="button" id="iconBtn">Choose icon…</button> <button type="button" id="iconReset">Use default</button> <span id="iconInfo" class="dim"></span></p>
+      <p class="row"><button type="button" id="launchBtn">Choose launch image…</button> <button type="button" id="launchReset">Use default</button> <span id="launchInfo" class="dim"></span></p>
+      <p class="dim">Any image works: it is resized to 114×114 (icon) and 640×960 (launch image) when you export. Draw the icon full-bleed square; Spring rounds it and adds the shine.</p>
+      <menu><button value="cancel">Cancel</button><button id="settingsSave" value="ok" class="primary">Save</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="filesDlg">
+    <form method="dialog">
+      <h2>Files</h2>
+      <p class="dim">Add pictures and sounds your blocks refer to (for example <code>assets/ball.png</code>). They are packed into your .sapp.</p>
+      <ul id="fileList"></ul>
+      <p class="row">
+        <input id="fileFolder" placeholder="optional sub-folder, e.g. sounds" />
+        <label><input type="checkbox" id="asScript" /> put .js files in scripts/</label>
+        <button type="button" id="addFiles">Add files…</button>
+      </p>
+      <menu><button value="ok" class="primary">Done</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="msgDlg">
+    <form method="dialog"><h2 id="msgTitle"></h2><div id="msgBody"></div><menu><button value="ok" class="primary">OK</button></menu></form>
+  </dialog>
+
+  <dialog id="helpDlg">
+    <form method="dialog">
+      <h2>How Spring Blocks works</h2>
+      <ol>
+        <li><b>Build screens.</b> Use <i>Screens &amp; lists</i>, <i>Navigation &amp; bars</i> and <i>Views</i>. Put the root screen into <code>run app with</code>, and keep that block last.</li>
+        <li><b>React to things.</b> <i>Events</i> blocks ("when … is tapped") need the thing they listen to. Plug a variable in. Inside, <code>event value</code> gives you what happened (the text typed, the row number, the frame time <code>dt</code>…).</li>
+        <li><b>Change things.</b> <i>Layout &amp; style</i> and <i>Properties</i> change any view, row or game item. <i>Set property named</i> reaches anything not in the list.</li>
+        <li><b>Games.</b> <i>Game</i> blocks make a frame loop; use "game runs every frame" and move items by <code>speed × dt</code>.</li>
+        <li><b>Files.</b> Add images and sounds in <i>Files</i>, then use their paths, like <code>assets/ball.png</code>.</li>
+        <li><b>Export.</b> Fill in <i>Settings</i> (your own app id!), then <i>Export .sapp</i>. The editor works out the Spring runtime, permissions and web hosts for you. See <i>Requirements</i>.</li>
+      </ol>
+      <p class="dim">Spring is an Android launcher that recreates iOS 4.1. This editor targets runtime 12 of the Spring SDK. Anything the blocks don't cover can be written with the <i>JavaScript</i> blocks.</p>
+      <p class="dim">Test on your phone: turn on Developer Mode in Spring, open the .sapp, and read errors with <code>adb logcat -s SpringSapp</code>.</p>
+      <menu><button value="ok" class="primary">Close</button></menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
